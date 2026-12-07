@@ -1,0 +1,13 @@
+man socket - opens the linux manual page for the socket() system call, displays technical documentation
+
+man 2 socket
+man 2 bind
+man 2 listen
+man 2 accept
+man 2 recv
+man 2 send
+man 2 close
+ss -ltn
+ss -tuln
+ip addr
+ip route
