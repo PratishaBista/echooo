@@ -66,6 +66,17 @@ int main()
 
     close(listening);
 
+    memset(host, 0, NI_MAXHOST);
+    memset(svc, 0, NI_MAXSERV);
+
+    int result = getnameinfo((sockaddr *)&client,
+                             sizeof(client),
+                             host,
+                             NI_MAXHOST,
+                             svc,
+                             NI_MAXSERV,
+                             0);
+
     // 5. Receive data from the connected client.
     //    Handle incoming bytes and process the received data.
 
