@@ -41,10 +41,15 @@ int main()
 
     // 3. Put the socket into listening mode.
     //    Allow the operating system to queue incoming connections.
+    if (listen(listening, SOMAXCONN) == -1) // DEPENDING ON OS
+    {
+        cerr << "cant listen";
+        return -3;
+    }
 
     // 4. Accept an incoming client connection.
     //    Obtain a new connected socket for client communication.
-
+    
     // 5. Receive data from the connected client.
     //    Handle incoming bytes and process the received data.
 
