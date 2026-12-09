@@ -76,6 +76,15 @@ int main()
                              svc,
                              NI_MAXSERV,
                              0);
+    if (result == 0)
+    {
+        cout << host << " connected on " << svc << endl;
+    }
+    else
+    {
+        inet_ntop(AF_INET, &client.sin_addr, host, NI_MAXHOST);
+        cout << host << " connected on " << ntohs(client.sin_port) << endl;
+    }
 
     // 5. Receive data from the connected client.
     //    Handle incoming bytes and process the received data.
