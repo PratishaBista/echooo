@@ -49,7 +49,23 @@ int main()
 
     // 4. Accept an incoming client connection.
     //    Obtain a new connected socket for client communication.
-    
+    sockaddr_in client;
+    socklen_t clientSize = sizeof(client);
+    char host[NI_MAXHOST];
+    char svc[NI_MAXSERV];
+
+    int clientSocket = accept(listening,
+                              (sockaddr *)&client,
+                              &clientSize);
+
+    if (clientSocket == -1)
+    {
+        cerr << "Problem with client connecting";
+        return -4;
+    }
+
+    close(listening);
+
     // 5. Receive data from the connected client.
     //    Handle incoming bytes and process the received data.
 
